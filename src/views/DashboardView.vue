@@ -87,8 +87,8 @@ const formattedSheRows = computed(() => {
 
 <template>
   <div>
-    <!-- Hero Section -->
-    <section class="hero-section" :style="{ opacity: 1 - scrollY / 300 }">
+    <!-- The Hero Section is now a "sticky" background -->
+    <section class="hero-section-sticky">
       <PlexusBackground />
       <div class="hero-gradient-overlay" />
       <div class="hero-content">
@@ -100,67 +100,69 @@ const formattedSheRows = computed(() => {
       </div>
     </section>
 
-    <!-- Spacer -->
-    <div style="height: 100vh;"></div>
-
-    <!-- Dashboard Content -->
-    <div class="page-section">
-      <div class="container">
-        <div class="card">
-          <!-- Card Header with Title, Date, Tabs, and Button -->
-          <div class="card-header">
-            <div>
-              <h2 class="section-title">Top 5 Recommendations</h2>
-              <p v-if="recommendationsData" class="section-subtitle">
-                Last Updated: {{ new Date(recommendationsData.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) }}
-              </p>
-            </div>
-            <div class="header-controls">
-              <div class="tabs">
-                <button @click="activeTab = 'LEM'" :class="{ 'active': activeTab === 'LEM' }">ML Model (LEM)</button>
-                <button @click="activeTab = 'SHE'" :class="{ 'active': activeTab === 'SHE' }">Heuristic (SHE)</button>
+    <!-- The Dashboard Content is now a separate "scrollable" layer -->
+    <div class="dashboard-scroll-container">
+      <div class="page-section">
+        <div class="container">
+          <!-- The card fades and rises into view based on scroll position -->
+          <div class="card" :style="{ opacity: scrollY / 400, transform: `translateY(${(1 - scrollY / 400) * 50}px)` }">
+            
+            <!-- Card Header with Title, Date, Tabs, and Button -->
+            <div class="card-header">
+              <div>
+                <h2 class="section-title">Top 5 Recommendations</h2>
+                <p v-if="recommendationsData" class="section-subtitle">
+                  Last Updated: {{ new Date(recommendationsData.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) }}
+                </p>
               </div>
-              <button @click="handleRefresh" :disabled="isRefreshing" class="refresh-button">
-                <span v-if="isRefreshing">Refreshing...</span>
-                <span v-else>Refresh</span>
-              </button>
+              <div class="header-controls">
+                <div class="tabs">
+                  <button @click="activeTab = 'LEM'" :class="{ 'active': activeTab === 'LEM' }">ML Model (LEM)</button>
+                  <button @click="activeTab = 'SHE'" :class="{ 'active': activeTab === 'SHE' }">Heuristic (SHE)</button>
+                </div>
+                <button @click="handleRefresh" :disabled="isRefreshing" class="refresh-button">
+                  <span v-if="isRefreshing">Refreshing...</span>
+                  <span v-else>Refresh</span>
+                </button>
+              </div>
             </div>
-          </div>
 
-          <!-- Card Body -->
-          <div class="card-body">
-            <div v-if="isLoading" class="loading-state">Loading recommendations...</div>
-            <div v-else-if="error" class="error-state">{{ error.message }}</div>
-            <div v-else style="overflow-x: auto;">
-              <!-- LEM Table -->
-              <table v-show="activeTab === 'LEM'" class="data-table">
-                <thead>
-                  <tr><th>Rank</th><th>Symbol</th><th>Company</th><th style="text-align: right;">Score</th></tr>
-                </thead>
-                <tbody>
-                  <tr v-for="row in formattedLemRows" :key="row.rank">
-                    <td class="rank-cell">{{ row.rank }}</td>
-                    <td class="symbol-cell">{{ row.symbol }}</td>
-                    <td>{{ row.company_name }}</td>
-                    <td class="score-cell">{{ row.score }}</td>
-                  </tr>
-                </tbody>
-              </table>
-              <!-- SHE Table -->
-              <table v-show="activeTab === 'SHE'" class="data-table">
-                <thead>
-                  <tr><th>Rank</th><th>Symbol</th><th>Company</th><th style="text-align: right;">Score</th></tr>
-                </thead>
-                <tbody>
-                  <tr v-for="row in formattedSheRows" :key="row.rank">
-                    <td class="rank-cell">{{ row.rank }}</td>
-                    <td class="symbol-cell">{{ row.symbol }}</td>
-                    <td>{{ row.company_name }}</td>
-                    <td class="score-cell">{{ row.score }}</td>
-                  </tr>
-                </tbody>
-              </table>
+            <!-- Card Body -->
+            <div class="card-body">
+              <div v-if="isLoading" class="loading-state">Loading recommendations...</div>
+              <div v-else-if="error" class="error-state">{{ error.message }}</div>
+              <div v-else style="overflow-x: auto;">
+                <!-- LEM Table -->
+                <table v-show="activeTab === 'LEM'" class="data-table">
+                  <thead>
+                    <tr><th>Rank</th><th>Symbol</th><th>Company</th><th style="text-align: right;">Score</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="row in formattedLemRows" :key="row.rank">
+                      <td class="rank-cell">{{ row.rank }}</td>
+                      <td class="symbol-cell">{{ row.symbol }}</td>
+                      <td>{{ row.company_name }}</td>
+                      <td class="score-cell">{{ row.score }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <!-- SHE Table -->
+                <table v-show="activeTab === 'SHE'" class="data-table">
+                  <thead>
+                    <tr><th>Rank</th><th>Symbol</th><th>Company</th><th style="text-align: right;">Score</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="row in formattedSheRows" :key="row.rank">
+                      <td class="rank-cell">{{ row.rank }}</td>
+                      <td class="symbol-cell">{{ row.symbol }}</td>
+                      <td>{{ row.company_name }}</td>
+                      <td class="score-cell">{{ row.score }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
+
           </div>
         </div>
       </div>
@@ -169,7 +171,46 @@ const formattedSheRows = computed(() => {
 </template>
 
 <style scoped>
-/* Scoped CSS for the new tabs and header controls */
+/* --- Layout & Animation Styles --- */
+.hero-section-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 0; /* Changed from -1 to 0 for better stacking context */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-dark);
+  color: white;
+  overflow: hidden;
+}
+
+.dashboard-scroll-container {
+  position: relative;
+  z-index: 2;
+  padding-top: 100vh; 
+  background: linear-gradient(to bottom, transparent 0%, var(--bg-light) 30vh);
+}
+
+body[data-theme="dark"] .dashboard-scroll-container {
+  background: linear-gradient(to bottom, transparent 0%, var(--bg-light) 30vh);
+}
+
+.card {
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+/* --- Hero Content Styles (previously in main.css) --- */
+.hero-content { position: relative; z-index: 2; text-align: center; padding: 1rem; }
+.hero-gradient-overlay { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 30%, var(--bg-dark) 95%); z-index: 1; }
+.hero-title { font-size: 3.5rem; font-weight: 800; }
+.hero-subtitle { font-size: 1.125rem; color: #a1a1aa; margin-top: 1rem; }
+.fact-box { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.2); max-width: 40rem; margin: 2rem auto 0; }
+.fact-text { font-style: italic; font-size: 0.9rem; color: #d1d5db; }
+.fact-text .label { font-weight: 700; font-style: normal; }
+
+
+/* --- Component-Specific Styles --- */
 .card-header {
   padding: 1.5rem;
   border-bottom: 1px solid var(--border-color);
@@ -191,6 +232,11 @@ const formattedSheRows = computed(() => {
   border-radius: 999px;
   padding: 0.25rem;
 }
+
+body[data-theme="dark"] .tabs {
+  background-color: #374151;
+}
+
 .tabs button {
   border: none;
   background: none;
@@ -207,6 +253,17 @@ const formattedSheRows = computed(() => {
   color: #111827;
   box-shadow: 0 1px 3px rgba(0,0,0,0.1);
 }
+
+body[data-theme="dark"] .tabs button {
+  color: #d1d5db;
+}
+
+body[data-theme="dark"] .tabs button.active {
+  background-color: #4b5563;
+  color: #f9fafb;
+  box-shadow: none;
+}
+
 .refresh-button {
   background-color: var(--primary-color);
   color: white;
@@ -223,4 +280,9 @@ const formattedSheRows = computed(() => {
 .card-body { padding: 0; }
 .loading-state { text-align: center; padding: 4rem; color: var(--text-muted); }
 .error-state { color: #991b1b; background-color: #fee2e2; padding: 1.5rem; }
+
+/* Styles for specific table cells */
+.rank-cell { font-weight: 600; color: var(--text-muted); }
+.symbol-cell { font-weight: 600; color: var(--text-light); }
+.score-cell { font-family: 'Courier New', Courier, monospace; text-align: right; }
 </style>
