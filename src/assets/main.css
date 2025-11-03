@@ -1,0 +1,103 @@
+/* src/assets/main.css */
+:root {
+  --header-height: 64px; --bg-dark: #030712; --bg-light: #f4f4f5; --surface-light: #ffffff;
+  --text-light: #111827; --text-muted: #6b7280; --primary-color: #3b82f6; --border-color: #e5e7eb;
+}
+body { margin: 0; font-family: system-ui, sans-serif; background-color: var(--bg-light); }
+.container { max-width: 1024px; margin: 0 auto; padding: 0 1.5rem; }
+
+/* LAYOUT */
+.app-header { background-color: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 50; }
+.app-nav { display: flex; align-items: center; justify-content: space-between; height: var(--header-height); }
+.nav-brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+.nav-logo { height: 2.25rem; }
+.nav-brand-text { font-size: 1.25rem; font-weight: 700; color: var(--text-light); }
+.nav-links a { margin-left: 2rem; color: var(--text-muted); text-decoration: none; font-weight: 500; }
+.app-footer { background-color: var(--surface-light); border-top: 1px solid var(--border-color); text-align: center; padding: 2rem; color: var(--text-muted); }
+
+/* HERO SECTION */
+.hero-section { position: relative; height: calc(100vh - var(--header-height)); display: flex; align-items: center; justify-content: center; background-color: var(--bg-dark); color: white; overflow: hidden; }
+.hero-content { position: relative; z-index: 2; text-align: center; padding: 1rem; }
+.plexus-canvas { position: absolute; inset: 0; z-index: 0; }
+.hero-gradient-overlay { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 30%, var(--bg-dark) 95%); z-index: 1; }
+.hero-title { font-size: 3.5rem; font-weight: 800; }
+.hero-subtitle { font-size: 1.125rem; color: #a1a1aa; margin-top: 1rem; }
+.fact-box { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.2); max-width: 40rem; margin: 2rem auto 0; }
+.fact-text { font-style: italic; font-size: 0.9rem; color: #d1d5db; }
+.fact-text .label { font-weight: 700; font-style: normal; }
+
+/* PAGE CONTENT */
+.page-section { padding: 4rem 1.5rem; }
+.section-title { font-size: 2rem; font-weight: 700; color: var(--text-light); }
+.section-subtitle { color: var(--text-muted); margin-top: 0.5rem; }
+.card {
+  background-color: var(--surface-light);
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  overflow: hidden;
+  /* NEW: Simpler, more reliable hover effect */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table thead { background-color: #f9fafb; }
+.data-table th { padding: 1rem 1.5rem; text-align: left; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; border-bottom: 1px solid var(--border-color); }
+.data-table tbody tr { border-bottom: 1px solid var(--border-color); }
+.data-table tbody tr:last-child { border-bottom: none; }
+.data-table td { padding: 1.25rem 1.5rem; vertical-align: middle; }
+
+/* DARK PERFORMANCE PAGE THEME */
+.dark-page-wrapper { background-color: var(--bg-dark); padding: 4rem 0; min-height: calc(100vh - var(--header-height)); }
+.dark-page-wrapper .page-title { color: #ffffff; }
+.dark-page-wrapper .page-subtitle { color: #a1a1aa; }
+
+.refresh-button {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+.refresh-button:hover {
+  background-color: #2563eb; /* A darker blue on hover */
+}
+.refresh-button:active {
+  transform: scale(0.98);
+}
+.refresh-button:disabled {
+  background-color: #9ca3af; /* Gray when disabled */
+  cursor: not-allowed;
+}
+
+
+/* 9. AI CHATBOT STYLES */
+.chatbot-container { position: fixed; bottom: 2rem; right: 2rem; z-index: 1000; }
+.chat-button { background-color: var(--primary-color); color: white; width: 4rem; height: 4rem; border-radius: 50%; border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); transition: transform 0.2s, background-color 0.2s; }
+.chat-button:hover { transform: scale(1.1); background-color: #2563eb; }
+.chat-button svg { width: 2rem; height: 2rem; }
+.chat-window { width: 370px; height: 550px; background-color: white; border-radius: 1rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border-color); }
+.chat-header { background-color: var(--primary-color); color: white; padding: 1rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+.close-btn { background: none; border: none; color: white; opacity: 0.7; font-size: 1.5rem; cursor: pointer; }
+.chat-messages { flex-grow: 1; padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.75rem; }
+.message { padding: 0.75rem 1rem; border-radius: 1rem; max-width: 85%; line-height: 1.5; }
+.message-bot { background-color: #e5e7eb; color: #111827; border-bottom-left-radius: 0.25rem; align-self: flex-start; }
+.message-user { background-color: var(--primary-color); color: white; border-bottom-right-radius: 0.25rem; align-self: flex-end; }
+.chat-input-area { border-top: 1px solid var(--border-color); padding: 0.75rem; }
+.chat-input-area form { display: flex; gap: 0.5rem; }
+.chat-input-area input { flex-grow: 1; border: 1px solid #d1d5db; border-radius: 0.5rem; padding: 0.5rem 0.75rem; font-size: 1rem; }
+.chat-input-area input:disabled { background-color: #f3f4f6; }
+.chat-input-area button { background-color: var(--primary-color); color: white; border: none; border-radius: 0.5rem; padding: 0.5rem 1rem; font-weight: 500; cursor: pointer; }
+.chat-input-area button:disabled { background-color: #9ca3af; }
+
+/* Typing indicator */
+.typing-indicator span { height: 8px; width: 8px; background-color: #9ca3af; border-radius: 50%; display: inline-block; animation: bounce 1.4s infinite ease-in-out both; }
+.typing-indicator span:nth-of-type(1) { animation-delay: -0.32s; }
+.typing-indicator span:nth-of-type(2) { animation-delay: -0.16s; }
+@keyframes bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1.0); } }
