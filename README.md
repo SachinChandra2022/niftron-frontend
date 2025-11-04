@@ -23,7 +23,6 @@
 <p align="center">
   <a href="#-key-features">Key Features</a> •
   <a href="#-live-demo">Live Demo</a> •
-  <a href="#-visual-showcase">Showcase</a> •
   <a href="#-tech-stack--architecture">Tech Stack</a> •
   <a href="#-local-development">Local Development</a> •
   <a href="#-deployment">Deployment</a>
@@ -48,26 +47,6 @@ Experience the live application deployed on Vercel and Render.
 
 *   **Frontend (Vercel):** [**niftron-frontend.vercel.app**](https://niftron-frontend.vercel.app/)
 *   **Backend API Docs (Render):** [**niftron-backend.onrender.com/docs**](https://niftron-backend.onrender.com/docs)
-
----
-
-## ✨ Visual Showcase
-
-<details>
-<summary><strong>Click to view application screenshots</strong></summary>
-<br/>
-<em>The main dashboard, showcasing the top 5 recommendations in both light and dark modes.</em>
-<p align="center">
-  <!-- IMPORTANT: Replace these with direct links to your own screenshots! -->
-  <img src="https://i.imgur.com/your-light-mode-screenshot.png" alt="Dashboard Light Mode" width="48%">
-  <img src="https://i.imgur.com/your-dark-mode-screenshot.png" alt="Dashboard Dark Mode" width="48%">
-</p>
-<br/>
-<em>The performance analysis page with interactive charts and 3D tilt-on-hover cards.</em>
-<p align="center">
-  <img src="https://i.imgur.com/your-performance-page-screenshot.png" alt="Performance Page" width="80%">
-</p>
-</details>
 
 ---
 
