@@ -134,7 +134,9 @@ To run the backend and the Airflow scheduling environment on your local machine,
 *   The **Vue.js Frontend** is deployed on **Vercel**, configured to watch the `niftron-frontend` sub-directory. A CI/CD pipeline automatically builds and deploys the site on every push to the `main` branch.
 *   The **FastAPI Backend** is deployed as a Docker container on **Render**. The service is connected to the same GitHub repository and also auto-deploys on push.
 
+## 📄 License
 
+This project is licensed under the Apache License 2.0. See the [LICENSE](LICENSE) file for details.
 ---
 
 <div align="center">
